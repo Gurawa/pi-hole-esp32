@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-pihole-red: #96060c;
+  --color-pihole-crimson: #dc2626;
+  --color-pihole-sidebar: #222d32;
+  --color-pihole-sidebar-dark: #1a2226;
+  --color-pihole-sidebar-hover: #2c3b41;
+  --color-pihole-canvas: #ecf0f5;
+  --color-pihole-green: #00a65a;
+  --color-pihole-cyan: #00c0ef;
+  --color-pihole-amber: #f39c12;
+  --color-pihole-danger: #dd4b39;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

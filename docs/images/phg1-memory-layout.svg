@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="PHG1 Binary Gravity Format Layout and 6-Stage DNS Evaluation Pipeline">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .panel { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10; }
+      .seg-hdr { fill: #96060c; stroke: #ef4444; stroke-width: 1.5; rx: 6; }
+      .seg-bloom { fill: #065f46; stroke: #10b981; stroke-width: 1.5; rx: 6; }
+      .seg-anti { fill: #0e7490; stroke: #22d3ee; stroke-width: 1.5; rx: 6; }
+      .seg-grav { fill: #92400e; stroke: #f59e0b; stroke-width: 1.5; rx: 6; }
+      .step { fill: #0f172a; stroke: #475569; stroke-width: 1.5; rx: 8; }
+      .step-hit { fill: #2a1215; stroke: #dd4b39; stroke-width: 1.5; rx: 8; }
+      .step-ok { fill: #0d281f; stroke: #00a65a; stroke-width: 1.5; rx: 8; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #f8fafc; }
+      .seg-t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .seg-m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #f1f5f9; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #cbd5e1; }
+      .dim { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #94a3b8; }
+      .arrow { stroke: #94a3b8; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1120" height="470" rx="12" />
+
+  <!-- Title -->
+  <rect x="28" y="22" width="10" height="36" rx="3" fill="#f39c12" />
+  <text x="50" y="42" class="title">PHG1 Binary Gravity Partition Layout &amp; 6-Stage Lookup Pipeline</text>
+  <text x="50" y="60" class="subtitle">Bit-identical across Node.js Gravity Compiler and ESP32 C++17 Firmware — 8 bytes per blocked domain, zero false negatives</text>
+
+  <!-- Binary Partition Strip -->
+  <rect x="28" y="82" width="1064" height="176" class="panel" />
+  <text x="46" y="108" class="hdr">PHG1 Flash / PSRAM Binary Image (Little-Endian, IEEE CRC32 Verified)</text>
+
+  <rect x="46" y="122" width="210" height="84" class="seg-hdr" />
+  <text x="58" y="145" class="seg-t">1. Phg1Header (64 B)</text>
+  <text x="58" y="164" class="seg-m">magic: "PHG1" · ver: 1</text>
+  <text x="58" y="180" class="seg-m">bloom_bytes · bloom_k=5</text>
+  <text x="58" y="196" class="seg-m">counts · payload_crc32</text>
+
+  <rect x="266" y="122" width="240" height="84" class="seg-bloom" />
+  <text x="278" y="145" class="seg-t">2. Bloom Filter Bitset</text>
+  <text x="278" y="164" class="seg-m">32 KB (WROOM) / 128 KB (S3)</text>
+  <text x="278" y="180" class="seg-m">Pinned in Internal SRAM</text>
+  <text x="278" y="196" class="seg-m">k=5 probes via fmix64(h, i)</text>
+
+  <rect x="516" y="122" width="214" height="84" class="seg-anti" />
+  <text x="528" y="145" class="seg-t">3. Antigravity Table</text>
+  <text x="528" y="164" class="seg-m">uint64_t[antigravity_count]</text>
+  <text x="528" y="180" class="seg-m">Sorted ascending FNV-1a</text>
+  <text x="528" y="196" class="seg-m">ABP @@||allow^ overrides</text>
+
+  <rect x="740" y="122" width="334" height="84" class="seg-grav" />
+  <text x="752" y="145" class="seg-t">4. Sorted Gravity Hash Table</text>
+  <text x="752" y="164" class="seg-m">uint64_t[gravity_count] (8 B / domain)</text>
+  <text x="752" y="180" class="seg-m">100k domains = ~800 KB · 177k = ~1.42 MB</text>
+  <text x="752" y="196" class="seg-m">O(log N) binary search in PSRAM or Flash mmap</text>
+
+  <!-- Offset ruler -->
+  <text x="46" y="232" class="dim">Offset 0x0000</text>
+  <text x="266" y="232" class="dim">0x0040 (64 B)</text>
+  <text x="516" y="232" class="dim">64 + bloom_bytes</text>
+  <text x="740" y="232" class="dim">64 + bloom + 8*M</text>
+  <text x="1074" y="232" text-anchor="end" class="dim">EOF (CRC32 over 64..EOF)</text>
+
+  <!-- 6-Stage Evaluation Pipeline -->
+  <rect x="28" y="278" width="1064" height="168" class="panel" />
+  <text x="46" y="304" class="hdr">6-Stage Per-Packet DNS Evaluation Order (Precedence Matches Pi-hole FTL v6)</text>
+
+  <rect x="44" y="320" width="154" height="106" class="step" />
+  <text x="54" y="340" class="lbl">Stage 1: Parse</text>
+  <text x="54" y="358" class="mono">RFC 1035 QNAME</text>
+  <text x="54" y="374" class="mono">Lowercase + strip .</text>
+  <text x="54" y="390" class="mono">FNV-1a 64-bit hash</text>
+  <text x="54" y="408" class="dim">Client mask 16-bit</text>
+
+  <rect x="216" y="320" width="154" height="106" class="step-ok" />
+  <text x="226" y="340" class="lbl">Stage 2: Local DNS</text>
+  <text x="226" y="358" class="mono">Static A / AAAA</text>
+  <text x="226" y="374" class="mono">Local CNAME chain</text>
+  <text x="226" y="390" class="mono">pi.hole -&gt; MCU IP</text>
+  <text x="226" y="408" class="dim">~19 µs reply</text>
+
+  <rect x="388" y="320" width="154" height="106" class="step" />
+  <text x="398" y="340" class="lbl">Stage 3: Custom</text>
+  <text x="398" y="358" class="mono">1. Exact Allow</text>
+  <text x="398" y="374" class="mono">2. Wildcard Allow</text>
+  <text x="398" y="390" class="mono">3. Exact / Wild Deny</text>
+  <text x="398" y="408" class="dim">(rule &amp; client) != 0</text>
+
+  <rect x="560" y="320" width="154" height="106" class="step-ok" />
+  <text x="570" y="340" class="lbl">Stage 4: Bloom</text>
+  <text x="570" y="358" class="mono">Walk domain suffixes</text>
+  <text x="570" y="374" class="mono">k=5 SRAM bit probes</text>
+  <text x="570" y="390" class="mono">All miss -&gt; Stage 6</text>
+  <text x="570" y="408" class="dim">Zero false negatives</text>
+
+  <rect x="732" y="320" width="154" height="106" class="step-hit" />
+  <text x="742" y="340" class="lbl">Stage 5: PHG1</text>
+  <text x="742" y="358" class="mono">Check Antigravity</text>
+  <text x="742" y="374" class="mono">B-search Gravity</text>
+  <text x="742" y="390" class="mono">Hit -&gt; 0.0.0.0 / ::</text>
+  <text x="742" y="408" class="dim">~55 µs total sinkhole</text>
+
+  <rect x="904" y="320" width="170" height="106" class="step-ok" />
+  <text x="914" y="340" class="lbl">Stage 6: Resolve</text>
+  <text x="914" y="358" class="mono">Check 1024-slot LRU</text>
+  <text x="914" y="374" class="mono">Miss -&gt; UDP Forward</text>
+  <text x="914" y="390" class="mono">1.1.1.1 / 9.9.9.9</text>
+  <text x="914" y="408" class="dim">Cache TTL + log ring</text>
+
+  <!-- Pipeline Arrows -->
+  <line x1="198" y1="373" x2="213" y2="373" class="arrow" />
+  <line x1="370" y1="373" x2="385" y2="373" class="arrow" />
+  <line x1="542" y1="373" x2="557" y2="373" class="arrow" />
+  <line x1="714" y1="373" x2="729" y2="373" class="arrow" />
+  <line x1="886" y1="373" x2="901" y2="373" class="arrow" />
+</svg>

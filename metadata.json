@@ -1,0 +1,5 @@
+{
+  "name": "ESP32-Hole — Pi-hole ESP32 Port & Workbench",
+  "description": "Port of Pi-hole Core to ESP32 microcontrollers featuring flashable C++ FreeRTOS/lwIP firmware, a PHG1 Bloom-filter + 64-bit hash Gravity binary compiler, hardware memory profiler, and live Pi-hole Admin Dashboard.",
+  "requestFramePermissions": []
+}

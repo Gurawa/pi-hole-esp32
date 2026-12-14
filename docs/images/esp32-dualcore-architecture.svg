@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 576" width="1120" height="576" role="img" aria-label="ESP32-Hole Dual-Core FreeRTOS and PHG1 DNS Sinkhole Architecture">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10; }
+      .core0 { fill: #192334; stroke: #00a65a; stroke-width: 2; rx: 10; }
+      .core1 { fill: #192334; stroke: #00c0ef; stroke-width: 2; rx: 10; }
+      .mem { fill: #1b2230; stroke: #f39c12; stroke-width: 2; rx: 10; }
+      .box { fill: #0f172a; stroke: #475569; stroke-width: 1.2; rx: 6; }
+      .box-red { fill: #2a1215; stroke: #96060c; stroke-width: 1.5; rx: 6; }
+      .box-green { fill: #0d281f; stroke: #00a65a; stroke-width: 1.5; rx: 6; }
+      .box-cyan { fill: #0d2532; stroke: #00c0ef; stroke-width: 1.5; rx: 6; }
+      .box-amber { fill: #2b2111; stroke: #f39c12; stroke-width: 1.5; rx: 6; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .hdr { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #f8fafc; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 600; fill: #e2e8f0; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #cbd5e1; }
+      .muted { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #94a3b8; }
+      .badge-green { fill: #00a65a; }
+      .badge-cyan { fill: #00c0ef; }
+      .badge-amber { fill: #f39c12; }
+      .badge-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; fill: #ffffff; }
+      .arrow { stroke: #94a3b8; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead); }
+      .arrow-green { stroke: #00a65a; stroke-width: 2; fill: none; marker-end: url(#arrow-green); }
+      .arrow-amber { stroke: #f39c12; stroke-width: 1.8; fill: none; stroke-dasharray: 5 3; marker-end: url(#arrow-amber); }
+      .arrow-cyan { stroke: #00c0ef; stroke-width: 1.6; fill: none; marker-end: url(#arrow-cyan); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94a3b8" />
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#00a65a" />
+    </marker>
+    <marker id="arrow-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#00c0ef" />
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#f39c12" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1120" height="576" rx="12" />
+
+  <!-- Header -->
+  <rect x="28" y="22" width="10" height="36" rx="3" fill="#96060c" />
+  <text x="50" y="42" class="title">ESP32-Hole Dual-Core FreeRTOS Architecture</text>
+  <text x="50" y="60" class="subtitle">Deterministic &lt;100 µs RFC 1035 DNS sinkhole on Core 0 isolated from HTTP API, Admin UI, and UART CLI on Core 1</text>
+
+  <!-- LAN Clients Column -->
+  <rect x="28" y="88" width="192" height="292" class="card" />
+  <text x="44" y="114" class="hdr">LAN Clients</text>
+  <text x="44" y="131" class="muted">DHCP DNS = ESP32 IP</text>
+
+  <rect x="42" y="148" width="164" height="48" class="box" />
+  <text x="54" y="168" class="lbl">Workstations &amp; Phones</text>
+  <text x="54" y="185" class="mono">UDP :53 (A/AAAA/HTTPS)</text>
+
+  <rect x="42" y="208" width="164" height="48" class="box" />
+  <text x="54" y="228" class="lbl">Smart TVs &amp; IoT</text>
+  <text x="54" y="245" class="mono">Group Mask 0x0002..8</text>
+
+  <rect x="42" y="268" width="164" height="48" class="box" />
+  <text x="54" y="288" class="lbl">Admin Browser</text>
+  <text x="54" y="305" class="mono">HTTP :80 /api/*</text>
+
+  <rect x="42" y="328" width="164" height="38" class="box" />
+  <text x="54" y="351" class="mono">USB UART0 · 115200 8N1</text>
+
+  <!-- Core 0: Real-Time DNS Sinkhole -->
+  <rect x="256" y="88" width="402" height="292" class="core0" />
+  <rect x="272" y="102" width="76" height="20" rx="4" class="badge-green" />
+  <text x="282" y="116" class="badge-txt">PRO_CPU 0</text>
+  <text x="358" y="117" class="hdr">Real-Time DNS Sinkhole (Prio 20)</text>
+
+  <rect x="272" y="134" width="370" height="44" class="box-green" />
+  <text x="284" y="153" class="lbl">1. lwIP UDP :53 Listener &amp; RFC 1035 Parser</text>
+  <text x="284" y="169" class="mono">parseQname() -&gt; lowercase -&gt; fnv1a64() + 16-bit mask</text>
+
+  <rect x="272" y="188" width="370" height="44" class="box" />
+  <text x="284" y="207" class="lbl">2. Local DNS / CNAME &amp; Custom Group Rules</text>
+  <text x="284" y="223" class="mono">Exact Allow -&gt; Wild Allow -&gt; Exact Deny -&gt; Wild Deny</text>
+
+  <rect x="272" y="242" width="176" height="58" class="box-red" />
+  <text x="284" y="261" class="lbl">3. SRAM Bloom Filter</text>
+  <text x="284" y="277" class="mono">k=5 fmix64 (~18 µs)</text>
+  <text x="284" y="292" class="mono">Miss -&gt; instant permit</text>
+
+  <rect x="466" y="242" width="176" height="58" class="box-amber" />
+  <text x="478" y="261" class="lbl">4. PHG1 Binary Search</text>
+  <text x="478" y="277" class="mono">O(log N) uint64 verify</text>
+  <text x="478" y="292" class="mono">Suffix + Antigravity</text>
+
+  <rect x="272" y="310" width="176" height="54" class="box-red" />
+  <text x="284" y="330" class="lbl">Sinkhole Reply (~55 µs)</text>
+  <text x="284" y="346" class="mono">0.0.0.0 / :: / NXDOMAIN</text>
+
+  <rect x="466" y="310" width="176" height="54" class="box-green" />
+  <text x="478" y="330" class="lbl">LRU Cache / Forward</text>
+  <text x="478" y="346" class="mono">1024-slot -&gt; 1.1.1.1</text>
+
+  <!-- Core 1: Management & Control Plane -->
+  <rect x="698" y="88" width="394" height="292" class="core1" />
+  <rect x="714" y="102" width="76" height="20" rx="4" class="badge-cyan" />
+  <text x="724" y="116" class="badge-txt">APP_CPU 1</text>
+  <text x="800" y="117" class="hdr">Control Plane &amp; Telemetry (Prio 5)</text>
+
+  <rect x="714" y="136" width="362" height="58" class="box-cyan" />
+  <text x="726" y="156" class="lbl">Pi-hole FTL v6 HTTP REST API (:80)</text>
+  <text x="726" y="172" class="mono">/api/stats/summary · /api/dns/blocking · /api/queries</text>
+  <text x="726" y="186" class="mono">/api/domains · /api/groups · /api/lists · /api/gravity</text>
+
+  <rect x="714" y="206" width="362" height="52" class="box" />
+  <text x="726" y="226" class="lbl">UART Serial CLI REPL (115200 baud)</text>
+  <text x="726" y="243" class="mono">pihole status | enable | disable 5m | allow | deny | -q</text>
+
+  <rect x="714" y="270" width="362" height="44" class="box" />
+  <text x="726" y="289" class="lbl">Wi-Fi STA / WT32-ETH01 LAN8720 + OTA Updater</text>
+  <text x="726" y="305" class="mono">Dual OTA slots + PHG1 partition streaming flasher</text>
+
+  <rect x="714" y="324" width="362" height="40" class="box" />
+  <text x="726" y="348" class="mono">Lock-free Ring Buffer (2048 entries) + Stats Counters</text>
+
+  <!-- Memory Tier Bottom Bar -->
+  <rect x="28" y="424" width="1064" height="128" class="mem" />
+  <rect x="44" y="438" width="118" height="20" rx="4" class="badge-amber" />
+  <text x="53" y="452" class="badge-txt">ZERO-SQLITE TIERS</text>
+  <text x="174" y="453" class="hdr">Memory &amp; Flash Storage Hierarchy (Replaces Linux SQLite gravity.db)</text>
+
+  <rect x="44" y="470" width="320" height="66" class="box" />
+  <text x="56" y="490" class="lbl">Internal SRAM (512–520 KB)</text>
+  <text x="56" y="507" class="mono">32–128 KB Bloom Filter · lwIP buffers</text>
+  <text x="56" y="523" class="mono">Custom 16-bit group rules · FreeRTOS stacks</text>
+
+  <rect x="384" y="470" width="335" height="66" class="box" />
+  <text x="396" y="490" class="lbl">OPI PSRAM (8 MB on ESP32-S3 N16R8)</text>
+  <text x="396" y="507" class="mono">Sorted uint64_t hash array (~966k domains)</text>
+  <text x="396" y="523" class="mono">1024-slot LRU DNS cache · 2048 query ring log</text>
+
+  <rect x="739" y="470" width="337" height="66" class="box" />
+  <text x="751" y="490" class="lbl">SPI Flash Partition (1.5 MB / 8 MB mmap)</text>
+  <text x="751" y="507" class="mono">esp_partition_mmap() zero-copy PHG1 binary</text>
+  <text x="751" y="523" class="mono">NVS JSON policy rules · CRC32 verified</text>
+
+  <!-- Arrows -->
+  <path d="M 220 172 L 253 172" class="arrow-green" />
+  <path d="M 220 232 L 253 206" class="arrow-green" />
+  <!-- Admin Browser / UART routed cleanly through the channel below Core 0 without crossing text -->
+  <path d="M 220 292 L 238 292 L 238 402 L 678 402 L 678 165 L 695 165" class="arrow-cyan" />
+  <path d="M 448 271 L 463 271" class="arrow-amber" />
+  <path d="M 457 380 L 457 421" class="arrow-amber" />
+  <path d="M 895 380 L 895 421" class="arrow-amber" />
+  <path d="M 658 344 L 695 344" class="arrow" />
+</svg>
